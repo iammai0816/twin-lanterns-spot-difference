@@ -62,7 +62,7 @@ function drawHarbor(c, x, y, w, h, side) {
     rect(c, X(u), Y(0.46), 44, 40, col); tri(c, X(u) - 5, Y(0.46), X(u) + 49, Y(0.46), X(u) + 22, Y(0.46) - 26, roof);
     rect(c, X(u) + 8, Y(0.50), 11, 13, "#7fb3c8"); rect(c, X(u) + 26, Y(0.50), 11, 13, "#7fb3c8");
   }
-  if (side) { rect(c, X(0.07) + 8, Y(0.50), 11, 13, "#ffd166"); } // diff 4: lit window (at .12,.48)
+  if (side) { ell(c, X(0.07) + 13, Y(0.50) + 7, 17, 15, "rgba(255,209,102,.45)"); rect(c, X(0.07) + 6, Y(0.50) - 2, 15, 17, "#ffd166"); } // diff 4: lit window (at .12,.48)
   // lighthouse
   const lx = X(0.82);
   tri(c, lx - 26, Y(0.58), lx + 26, Y(0.58), lx + 15, Y(0.20), "#fdf8ee");
@@ -130,7 +130,7 @@ function drawMarket(c, x, y, w, h, side) {
   };
   stall(0.06, "#c65d3b", (sx, sy) => { for (let i = 0; i < 5; i++) { circ(c, sx + 24 + i * 30, sy - 12, 13, ["#e2543e", "#f2b33d", "#7fb069", "#e87ea1", "#f6ead0"][i]); } });
   stall(0.38, "#1a7d74", (sx, sy) => { for (let i = 0; i < 4; i++) { rr(c, sx + 18 + i * 38, sy - 38, 26, 38, 6); c.fillStyle = ["#7b5ea7", "#e2543e", "#f2b33d", "#4d96ff"][i]; c.fill(); } });
-  if (side) rect(c, X(0.38) - 8, Y(0.58) - 46, 186, 9, "#f2b33d"); // diff 3: gold awning stripe (~.45,.35 -> drawn at awning top)
+  if (side) rect(c, X(0.38) - 8, Y(0.58) - 16, 186, 9, "#f2b33d"); // diff 3: gold awning stripe (~.45,.35 -> drawn at awning top)
   stall(0.70, "#7b5ea7", (sx, sy) => { for (let i = 0; i < 5; i++) star(c, sx + 24 + i * 30, sy - 16, 12, "#ffd166"); });
   // sign
   rect(c, X(0.30) - 26, Y(0.55) - 26, 52, 52, "#2c2444"); rr(c, X(0.30) - 26, Y(0.55) - 26, 52, 52, 8); c.strokeStyle = "#f2b33d"; c.lineWidth = 3; c.stroke();
@@ -143,7 +143,7 @@ function drawMarket(c, x, y, w, h, side) {
   // ground, puddles, baskets, cat
   rect(c, x, Y(0.92), w, h * 0.08, "#1c1730"); ell(c, X(0.30), Y(0.95), 80, 9, "rgba(140,170,255,.35)"); ell(c, X(0.74), Y(0.96), 64, 8, "rgba(255,190,120,.30)");
   for (const u of [0.66, 0.86]) { tri(c, X(u), Y(0.92), X(u) + 52, Y(0.92), X(u) + 42, Y(0.82), "#b98a56"); tri(c, X(u), Y(0.92), X(u) + 10, Y(0.82), X(u) + 42, Y(0.82), "#a87c4e"); }
-  if (side) cat(c, X(0.78), Y(0.82));                               // diff 2
+  if (side) cat(c, X(0.78), Y(0.82), "#5d4a7a");                               // diff 2
   else { circ(c, X(0.78), Y(0.84), 16, "#e87ea1"); circ(c, X(0.78) + 20, Y(0.86), 12, "#f2b33d"); }
 }
 
@@ -160,8 +160,8 @@ function drawObservatory(c, x, y, w, h, side) {
   c.beginPath(); c.moveTo(x, Y(0.72)); c.quadraticCurveTo(X(0.3), Y(0.52), X(0.62), Y(0.70)); c.quadraticCurveTo(X(0.85), Y(0.60), x + w, Y(0.72)); c.lineTo(x + w, y + h); c.lineTo(x, y + h); c.fillStyle = "#33523f"; c.fill();
   pine(c, X(0.08), Y(0.66), 1.1, "#22402f"); pine(c, X(0.20), Y(0.62), 1.35, "#1d3829"); pine(c, X(0.92), Y(0.68), 1.2, "#22402f"); pine(c, X(0.80), Y(0.64), 0.9, "#2a4a36");
   if (side) { // diff 2 owl in pine (~.20,.30)
-    ell(c, X(0.20), Y(0.30), 13, 17, "#8a6a4a"); circ(c, X(0.20) - 5, Y(0.30) - 6, 5, "#fdf6e3"); circ(c, X(0.20) + 5, Y(0.30) - 6, 5, "#fdf6e3");
-    circ(c, X(0.20) - 5, Y(0.30) - 6, 2.2, "#241a12"); circ(c, X(0.20) + 5, Y(0.30) - 6, 2.2, "#241a12"); tri(c, X(0.20) - 3, Y(0.30), X(0.20) + 3, Y(0.30), X(0.20), Y(0.30) + 5, "#f2b33d");
+    ell(c, X(0.20), Y(0.35), 13, 17, "#8a6a4a"); circ(c, X(0.20) - 5, Y(0.35) - 6, 5, "#fdf6e3"); circ(c, X(0.20) + 5, Y(0.35) - 6, 5, "#fdf6e3");
+    circ(c, X(0.20) - 5, Y(0.35) - 6, 2.2, "#241a12"); circ(c, X(0.20) + 5, Y(0.35) - 6, 2.2, "#241a12"); tri(c, X(0.20) - 3, Y(0.35), X(0.20) + 3, Y(0.35), X(0.20), Y(0.35) + 5, "#f2b33d");
   }
   // observatory building + dome
   rect(c, X(0.36), Y(0.48), 150, 120, "#e8dcc8"); rect(c, X(0.36), Y(0.48), 150, 14, "#c9b896");
@@ -217,7 +217,7 @@ function drawBakery(c, x, y, w, h, side) {
   if (!side) for (let i = 0; i < 6; i++) circ(c, X(0.04) + 16 + i * 32, Y(0.52) - 16, 4, "#ffffff"); // diff 2 dots
   rect(c, X(0.06), Y(0.54), 150, 92, "#fff8ec"); rr(c, X(0.06), Y(0.54), 150, 92, 8); c.strokeStyle = "#a34a52"; c.lineWidth = 5; c.stroke();
   const tiers = side ? 3 : 2;                                       // diff 6 cake tiers (~.18,.62)
-  for (let i = 0; i < tiers; i++) { const tw = 76 - i * 18; rr(c, X(0.18) - tw / 2, Y(0.70) - (i + 1) * 24, tw, 24, 6); c.fillStyle = ["#f6c8d8", "#fdf0d8", "#e87ea1"][i]; c.fill(); }
+  for (let i = 0; i < tiers; i++) { const tw = 76 - i * 18; rr(c, X(0.18) - tw / 2, Y(0.70) - (i + 1) * 24, tw, 24, 6); c.fillStyle = ["#f0a8c0", "#e8b64c", "#e87ea1"][i]; c.fill(); c.strokeStyle = "#a34a52"; c.lineWidth = 2; c.stroke(); }
   circ(c, X(0.18), Y(0.70) - tiers * 24 - 6, 7, "#c0392b");
   star(c, X(0.10), Y(0.58), 9, "#f2b33d"); star(c, X(0.27), Y(0.58), 9, "#f2b33d");
   // tram

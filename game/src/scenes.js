@@ -32,7 +32,7 @@ export const SCENES = [
     hint: "Count the stars, then doubt them.",
     diffs: [
       { x: 0.62, y: 0.42, r: 0.085, label: "The telescope turned brass" },
-      { x: 0.20, y: 0.30, r: 0.070, label: "An owl settled in the pine" },
+      { x: 0.20, y: 0.35, r: 0.070, label: "An owl settled in the pine" },
       { x: 0.35, y: 0.84, r: 0.075, label: "The flower bed changed its mind" },
       { x: 0.85, y: 0.18, r: 0.070, label: "Three stars formed a triangle" },
       { x: 0.48, y: 0.28, r: 0.065, label: "The dome window lit up" },

@@ -122,7 +122,7 @@ function drawHeader(now) {
   g.addColorStop(0, "#241d42"); g.addColorStop(0.6, "#1b1734"); g.addColorStop(1, "#141126");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // hanging lanterns
-  for (const [lx, col] of [[70, "#ffb347"], [1210, "#ff7eb6"], [640, "#7ee0c3"]]) {
+  for (const [lx, col] of [[70, "#ffb347"], [1210, "#ff7eb6"]]) {
     ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, 26); ctx.strokeStyle = "rgba(255,243,196,.5)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(lx, 44, 15, 19, 0, 0, 7); ctx.fillStyle = col; ctx.fill();
     ctx.beginPath(); ctx.ellipse(lx, 44, 30, 34, 0, 0, 7); ctx.fillStyle = "rgba(255,200,110,.13)"; ctx.fill();
@@ -137,11 +137,6 @@ function drawHeader(now) {
   const elapsed = state.finishedAt ?? (now - state.startedAt);
   text(`SCORE ${state.score}`, 1172, 34, 22, "#ffd166", "right", 900, "system-ui, sans-serif");
   text(`⏱ ${fmtTime(elapsed)}   ✕ ${state.mistakes}   combo ×${state.combo}`, 1172, 62, 15, "#e8dcc0", "right", 600, "system-ui, sans-serif");
-  // scene tabs
-  SCENES.forEach((s, i) => {
-    const x = 108 + i * 0; // tabs live in the footer; header stays clean
-    void x; void s;
-  });
 }
 
 function drawMarkers(now) {
@@ -188,10 +183,7 @@ function drawFooter(now) {
   button("hint", `🏮 Hint (${state.hintsLeft})`, 28, 606, 138, 40);
   button("restart", "↺ Restart", 178, 606, 122, 40);
   button("next", state.overlay === "win" ? "▶ Play again" : "Next scene ▸", 1092, 606, 160, 40, true);
-  // scene tabs, left of the pips
-  SCENES.forEach((s, i) => {
-    const x = 28 + i * 0; void x;
-  });
+  // scene tabs, right of the pips
   SCENES.forEach((s, i) => {
     const x = 880 + i * 50, y = 622;
     ctx.beginPath(); ctx.arc(x, y, 17, 0, 7);
